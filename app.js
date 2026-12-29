@@ -7,7 +7,12 @@ function show(v,h,cls=''){panel.querySelectorAll('audio').forEach(a=>a.pause());
 function closeView(){setTimeout(mixMusic,0);panel.querySelectorAll('audio').forEach(a=>a.pause());if(!S||S.stage!=='play')return;if(view==='notes')send('release');view='';veil.hidden=true}
 onkeydown=e=>{if(e.key==='Escape'&&S?.stage==='play')closeView()}
 const invited=location.hash.slice(1).match(/^f[a-z0-9-]{8,60}$/)?.[0]
-let effectsVolume=Number(localStorage.getItem('faVolume')??.25)
+// V6.1 saved the default effects volume on every start.
+if(localStorage.getItem('faMix62')!=='1'){
+ if(localStorage.getItem('faVolume')==='0.25')localStorage.setItem('faVolume','0.15')
+ localStorage.setItem('faMix62','1')
+}
+let effectsVolume=Number(localStorage.getItem('faVolume')??.15)
 function audioUrl6(key){return window.sounds?.[key]||'audio/'+key+((window.cast6||[]).includes(String(key))?'.wav':'.mp3')}
 function sound(key){return new Audio(audioUrl6(key))}
 const rain=sound('rain'),paper=sound('paper')
@@ -16,7 +21,7 @@ function volumeEffects(v){effectsVolume=v;localStorage.setItem('faVolume',v);rai
 const music=sound('noir')
 music.loop=true
 music.volume=0
-let musicLevel=Number(localStorage.getItem('faMusic')??30),musicMuted=localStorage.getItem('faMute')==='1',musicFade=0
+let musicLevel=Number(localStorage.getItem('faMusic')??18),musicMuted=localStorage.getItem('faMute')==='1',musicFade=0
 function mixMusic(){
  cancelAnimationFrame(musicFade)
  const active=started&&(S?.stage==='play'||(S?.stage==='end'&&chapter<film.length))&&!document.hidden&&view!=='lost'&&!musicMuted&&musicLevel>0
@@ -28,7 +33,7 @@ function mixMusic(){
  musicFade=requestAnimationFrame(step)
 }
 function changeMusic(n){
- if(n===undefined){musicMuted=!musicMuted;if(!musicLevel){musicLevel=30;musicMuted=false}}
+ if(n===undefined){musicMuted=!musicMuted;if(!musicLevel){musicLevel=18;musicMuted=false}}
  else{musicLevel=n;musicMuted=!n}
  localStorage.setItem('faMusic',musicLevel);localStorage.setItem('faMute',+musicMuted)
  $('musLevel').value=musicLevel;$('musOut').textContent=musicLevel+' %';$('musToggle').textContent=musicMuted?'Musik einschalten':'Stummschalten';mixMusic()
@@ -85,7 +90,7 @@ function copy(){navigator.clipboard?.writeText(link).then(()=>toast('Link kopier
 function invite(){return link?'<input readonly onclick="this.select()" value="'+esc(link)+'">'+btn('Link kopieren','copy()'):''}
 function roster(){return Object.values(S.users).map(u=>'<span style="color:'+u.color+'">● '+esc(u.name)+'</span>').join(' ')}
 function lobby(){show('lobby','<small>FALL 01　 /　 ERMITTLUNGSTEAM</small><h1>Die letzte Sendung</h1>'+invite()+'<p>'+roster()+'</p>'+(host?btn(S.resume?'Fortsetzen':'Zur Einleitung',"send(\'begin\')",'gold'):'Der Host startet den Fall.')+'<p>Der Host bleibt im Spiel. Ein neuer Fall ersetzt beim Start den lokalen Spielstand.</p>')}
-function brief(){if(view==='brief'&&S.stage==='intro')return;show('brief',(S.stage==='play'?closeBtn:'')+'<small>MÜNCHEN　 /　 13.11.2026</small><h1>Die letzte Sendung</h1><div id=audioSlot></div><p style="white-space:pre-line">'+intro+'</p><p>Zieht am Holz, um über den Tisch zu fahren. Tippt auf ein Beweisstück zum Lesen. Mit dem Mausrad oder ± zoomt ihr. Die Prozenttaste zeigt den ganzen Tisch. Über die Ablage findet ihr jede Akte.</p>'+(S.stage==='play'?'':host?btn('Lampe einschalten',"send(\'play\')",'gold'):'Warte auf den Host …'));attachAudio(-1,S.stage==='intro')}
+function brief(){if(view==='brief'&&S.stage==='intro')return;show('brief',(S.stage==='play'?closeBtn:'')+'<small>MÜNCHEN　 /　 13.11.2026</small><h1>Die letzte Sendung</h1><div id=audioSlot></div><p style="white-space:pre-line">'+intro+'</p><p>Zieht am Holz, um über den Tisch zu fahren. Tippt auf ein Beweisstück zum Lesen. Mit dem Mausrad oder ± zoomt ihr. Die Prozenttaste zeigt den ganzen Tisch. Über die Ablage findet ihr jede Akte.</p>'+(S.stage==='play'?'':host?btn('Beginnen',"send(\'play\')",'gold'):'Warte auf den Host …'));attachAudio(-1,S.stage==='intro')}
 function room(){show('room',closeBtn+'<h2>Ermittlungsteam</h2>'+soundPanel()+invite()+'<p>'+roster()+'</p>'+ (host?'Der Spielstand wird automatisch in diesem Browser gespeichert. '+btn('Jetzt speichern',"save();toast(\'Gespeichert\')"):'')+btn('Zur Einleitung','brief()')+btn('Tisch zentrieren','home();closeView()'))}
 function send(t,a){if(host)act(me,{t,a});else if(up?.open)up.send({t,a})}
 function relay(m,except){for(const [k,c] of conns)if(k!==except&&c.open)c.send(m)}
@@ -253,7 +258,7 @@ label.className='tag';label.textContent=i===-1?'AIDEN · EINLEITUNG':i===33?'AID
 a.controls=true;a.style.cssText='width:100%;margin:12px 0';a.volume=Number(localStorage.getItem('volume')??.7)
 a.onvolumechange=()=>localStorage.setItem('volume',a.volume)
 a.src=audioUrl6(n)
-a.onloadedmetadata=()=>{a.playbackRate=1.02}
+a.onloadedmetadata=()=>{a.preservesPitch=true;a.playbackRate=i===-1?1.10:1.02}
 a.onerror=()=>label.textContent='Ton nicht geladen · Mitschrift unten'
 slot.append(label,a)
 a.onplay=()=>stopGroup()
