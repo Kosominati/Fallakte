@@ -12,7 +12,12 @@ if(localStorage.getItem('faMix62')!=='1'){
  if(localStorage.getItem('faVolume')==='0.25')localStorage.setItem('faVolume','0.15')
  localStorage.setItem('faMix62','1')
 }
-let effectsVolume=Number(localStorage.getItem('faVolume')??.15)
+if(localStorage.getItem('faMix63')!=='1'){
+ if(localStorage.getItem('faVolume')==='0.15')localStorage.setItem('faVolume','0.1')
+ if(localStorage.getItem('faMusic')==='18')localStorage.setItem('faMusic','10')
+ localStorage.setItem('faMix63','1')
+}
+let effectsVolume=Number(localStorage.getItem('faVolume')??.10)
 function audioUrl6(key){return window.sounds?.[key]||'audio/'+key+((window.cast6||[]).includes(String(key))?'.wav':'.mp3')}
 function sound(key){return new Audio(audioUrl6(key))}
 const rain=sound('rain'),paper=sound('paper')
@@ -21,7 +26,7 @@ function volumeEffects(v){effectsVolume=v;localStorage.setItem('faVolume',v);rai
 const music=sound('noir')
 music.loop=true
 music.volume=0
-let musicLevel=Number(localStorage.getItem('faMusic')??18),musicMuted=localStorage.getItem('faMute')==='1',musicFade=0
+let musicLevel=Number(localStorage.getItem('faMusic')??10),musicMuted=localStorage.getItem('faMute')==='1',musicFade=0
 function mixMusic(){
  cancelAnimationFrame(musicFade)
  const active=started&&(S?.stage==='play'||(S?.stage==='end'&&chapter<film.length))&&!document.hidden&&view!=='lost'&&!musicMuted&&musicLevel>0
@@ -33,7 +38,7 @@ function mixMusic(){
  musicFade=requestAnimationFrame(step)
 }
 function changeMusic(n){
- if(n===undefined){musicMuted=!musicMuted;if(!musicLevel){musicLevel=18;musicMuted=false}}
+ if(n===undefined){musicMuted=!musicMuted;if(!musicLevel){musicLevel=10;musicMuted=false}}
  else{musicLevel=n;musicMuted=!n}
  localStorage.setItem('faMusic',musicLevel);localStorage.setItem('faMute',+musicMuted)
  $('musLevel').value=musicLevel;$('musOut').textContent=musicLevel+' %';$('musToggle').textContent=musicMuted?'Musik einschalten':'Stummschalten';mixMusic()
