@@ -1,0 +1,104 @@
+:root {
+  --night:#0c1517;
+  --ivory:#fff3da;
+  --amber:#ffc071;
+  --muted:#bac2be;
+  --signal:#ef654d;
+}
+:focus-visible {outline:3px solid var(--amber);outline-offset:3px;box-shadow:0 0 0 3px #101718}
+button,input,select {border-radius:4px}
+button.gold {background:linear-gradient(115deg,#ffd696,var(--amber));color:#241808;border-color:transparent}
+button.gold:hover {background:#ffe0ac;color:#241808}
+header,footer {color:var(--ivory)}
+header strong,.brand {font:24px akten,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+header strong {border-left:4px solid var(--signal);padding-left:12px}
+header button,nav,#toast,.close {
+  background:#101a1bf5;border:1px solid #c9b39466;border-radius:5px;
+  box-shadow:0 5px 16px #0006;
+}
+header button:hover,nav button:hover,nav .on {color:var(--amber);background:#39403e}
+#clock {color:var(--amber);text-shadow:0 1px 5px black}
+section:where(:not(.paper,.doc,.pad,.mobile,.cinema)) {
+  background:linear-gradient(135deg,#223031,var(--night) 75%);
+  border-color:#af9e7d85;border-radius:6px;color:var(--ivory);
+}
+section:where(:not(.paper,.doc,.pad,.mobile,.cinema)) :is(h1,h2) {font-family:akten,sans-serif}
+section[data-view=brief] p:first-of-type {font:19px/1.58 Georgia,serif}
+section[data-view=brief] p + p {color:#ced6d1;border-top:1px solid #ffffff30;padding-top:16px}
+#veil:has([data-view=start]) {background:var(--night);backdrop-filter:none}
+#panel[data-view=start] {
+  width:100%;height:100dvh;max-height:none;position:relative;isolation:isolate;
+  border:0;border-radius:0;padding:0;display:flex;background:var(--night);animation:none;
+}
+/* The studio occupies the lower right quarter of the original texture. */
+.cover:before {
+  content:"";position:absolute;inset:0 0 0 auto;width:min(78vw,116dvh);z-index:-1;
+  background:linear-gradient(90deg,var(--night),transparent 55%),
+    linear-gradient(0deg,#070e10a8,transparent 36%,transparent 80%,#09111559),
+    url(table.png) 99% 99% / 204% 204%;
+}
+.cover {margin:auto 0 auto 9vw;padding:36px 0;width:min(440px,45vw);text-shadow:0 2px 12px #000}
+.brand {display:flex;align-items:center;font-size:21px}
+.brand svg {color:var(--signal);margin-right:14px}
+.brand span {color:var(--amber);margin-left:10px}
+.cover h1 {font:clamp(64px,min(8vw,13dvh),140px)/1.04 akten,sans-serif;text-transform:uppercase;margin:4dvh 0 22px;letter-spacing:-.025em}
+.cover p {font:italic clamp(18px,1.55vw,24px)/1.5 Georgia,serif;text-wrap:balance;margin:0 0 4dvh}
+.entry {display:grid;grid-template-columns:1.55fr 1fr;gap:10px}
+.entry input,.entry button:only-of-type {grid-column:1/-1}
+.entry input,.entry button {margin:0;min-height:50px;padding:12px 8px}
+.entry input,.entry button:not(.gold) {background:#101a1ce6;border:1px solid #d5d6c475}
+.entry button:not(.gold):hover {background:#334041}
+.entry input {padding-left:16px;color:var(--ivory);width:100%}
+.entry input::placeholder {color:var(--muted)}
+.details {margin-top:22px;color:var(--muted);font:14px/1.6 Arial,sans-serif}
+#status:not(:empty) {margin-top:14px;color:var(--amber)}
+/* Fixed, so the 1440px table cannot widen the page on phones. */
+html {overflow:hidden}
+main {position:fixed}
+section,dialog {scrollbar-width:thin;scrollbar-color:#9c8b70 transparent}
+#panel .close,#sourceView .close {background:#101a1b;color:var(--ivory)}
+#panel .close:hover,#sourceView .close:hover {background:#39403e;color:var(--amber)}
+section:not(.doc,.pad,.cinema) button:not(.gold,.sel,.close):hover {background:#334041;color:var(--ivory)}
+section .grid button.sel {background:var(--amber);color:#241808}
+section .grid .sel small {color:#5a3510}
+.grid .portrait {margin-bottom:8px}
+[data-view=files] .row:not([hidden]) {display:inline-flex;width:calc(50% - 8px);margin:0 8px 6px 0}
+[data-view=files] .row button {margin:0;min-height:44px;border-radius:4px 0 0 4px}
+[data-view=files] .row button:first-child {flex:1;min-width:0;text-align:left}
+[data-view=files] .row button:last-child {border-left:0;border-radius:0 4px 4px 0;color:var(--amber)}
+#search {width:calc(100% - 8px)}
+[data-view=help] button:not(.close) {display:block;margin:20px 0 0;min-height:44px}
+[data-view=help] p {border-top:1px solid #ffffff30;padding-top:14px;margin:14px 0 0}
+section.pad h2 {font:40px/1.1 hand;margin:0 0 10px}
+section.pad #writer {margin-bottom:12px}
+section.pad #writer button {background:#251f18;color:#fff4de;margin:0}
+section.mobile h2 {font:600 26px/1.2 Arial,sans-serif}
+section.mobile .voice {padding:0;overflow:hidden}
+section.mobile .voice button {display:block;width:100%;margin:0;padding:14px;border:0;text-align:left}
+section.mobile .voice button:focus-visible {outline-offset:-3px}
+.introCopy h1,.story h2 {font-family:akten,sans-serif}
+.introCopy h1 {text-transform:uppercase;letter-spacing:-.02em}
+.verRow strong {font:inherit;font-weight:bold;letter-spacing:0;color:var(--amber)}
+@media(max-width:540px){
+  [data-view=files] .row:not([hidden]) {width:calc(100% - 8px)}
+}
+@media(max-width:900px){
+  .cover {width:52vw;margin-left:6vw}
+  .entry button {font-size:14px}
+}
+@media(max-width:650px),(max-aspect-ratio:4/5){
+  .cover:before {width:100%;height:min(95vw,58dvh);background-image:linear-gradient(0deg,var(--night),transparent 76%),linear-gradient(90deg,#081013bd,transparent 85%),url(table.png)}
+  .cover {margin:auto;padding:clamp(78px,22dvh,230px) 0 26px;width:min(88vw,440px)}
+  .cover h1 {font-size:clamp(48px,14vw,76px);margin:18px 0}
+  .cover p {margin-bottom:20px}
+  .entry {gap:7px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .cover {width:min(62vw,460px);padding:14px 0;margin-left:5vw}
+  .cover h1 {font-size:6.4vw;margin:8px 0}
+  .cover h1 br {display:none}
+  .cover h1 {word-spacing:.04em}
+  .cover p,.details {font-size:14px;margin:10px 0}
+  .entry input,.entry button {min-height:42px}
+  .details br {display:block}
+}

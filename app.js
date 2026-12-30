@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),main=document.querySelector('main'),bar=$(
 let S,host=false,me='host',peer,up,online=false,link='',conns=new Map(),view='',popTimer,started=false,mode=0,first=null,drag=null,s=1,z=1,x=0,y=0,localName='Koso',current=0,oldStage='',lastMove=0
 const colors=['#efc273','#89e3ce','#a9beff','#ff9890','#f6b9ee','#c9ea8c','#e6c6ff','#8fd9ff','#ffba93','#ddd']
 function toast(t){$('toast').textContent=t;clearTimeout(popTimer);popTimer=setTimeout(()=>$('toast').textContent='',2800)}
-function show(v,h,cls=''){panel.querySelectorAll('audio').forEach(a=>a.pause());view=v;panel.className=cls;panel.innerHTML=h;veil.hidden=false;panel.scrollTop=0}
+function show(v,h,cls=''){panel.querySelectorAll('audio').forEach(a=>a.pause());view=v;panel.dataset.view=v;panel.className=cls;panel.innerHTML=h;veil.hidden=false;panel.scrollTop=0}
 function closeView(){setTimeout(mixMusic,0);panel.querySelectorAll('audio').forEach(a=>a.pause());if(!S||S.stage!=='play')return;if(view==='notes')send('release');view='';veil.hidden=true}
 onkeydown=e=>{if(e.key==='Escape'&&S?.stage==='play')closeView()}
 const invited=location.hash.slice(1).match(/^f[a-z0-9-]{8,60}$/)?.[0]
@@ -55,7 +55,7 @@ function rustle(){if(!effectsVolume)return;paper.currentTime=0;paper.play().catc
 document.addEventListener('pointerdown',()=>{if(started&&S?.stage==='play'&&rain.paused)ambience()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rain.pause();else if(started&&S?.stage==='play')ambience()})
 function start(){
-show('start','<small>FALLAKTE　 /　 01　　 •　　 2–10 PERSONEN</small><h1>Die letzte Sendung</h1><div class="pic studio" style="aspect-ratio:2.4"></div><p>Ein Journalist ist tot. Seine Stimme ist noch zu hören.</p><input id=who maxlength=16 placeholder="Dein Name" value="'+esc(localStorage.getItem('faName')||'')+'">'+btn(invited?'Beitreten':'Neuen Raum erstellen','connect()','gold')+(invited?'':btn('Allein testen','init(false)')+(localStorage.getItem('faSave')?btn('Spielstand laden','connect(true)')+btn('Lokal fortsetzen','init(true)'):''))+'<p class=tag>Am besten im Querformat · Hörspiel · Ton &amp; Mitschriften</p><div id=status></div>')
+show('start','<div class="cover"><div class="brand"><svg aria-hidden="true" viewBox="0 0 52 36" width="52" height="36" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 16v4m5-9v14m5-20v26m5-22v18m5-24v30m5-19v8m5-12v16m5-21v26m5-20v14m5-9v4"/></svg>Fallakte <span>01</span></div><h1>Die letzte <br>Sendung</h1><p>Ein Journalist ist tot. Seine Stimme ist noch zu hören.</p><div class="entry"><input id=who aria-label="Dein Name" maxlength=16 placeholder="Dein Name" value="'+esc(localStorage.getItem('faName')||'')+'">'+btn(invited?'Beitreten':'Neuen Raum erstellen','connect()','gold')+(invited?'':btn('Allein testen','init(false)')+(localStorage.getItem('faSave')?btn('Spielstand laden','connect(true)')+btn('Lokal fortsetzen','init(true)'):''))+'</div><div id=status></div><div class=details>2–10 Personen · Hörspiel mit Mitschriften<br>Am besten im Querformat</div></div>')
 }
 function nameInput(){localName=$('who')?.value.trim()||'Gast';localStorage.setItem('faName',localName)}
 function connect(resume=false){
@@ -165,7 +165,7 @@ function paintSuspects(){
  $('lineup').innerHTML=names.map((n,i)=>'<button aria-pressed="'+S.cleared[i]+'" onclick="send(\'suspect\',{i:'+i+',value:'+!S.cleared[i]+'})">'+mug(i)+'<span>'+esc(n)+'</span><small>'+(S.cleared[i]?'Wieder zulassen':'Durchstreichen')+'</small></button>').join('')
  panel.scrollTop=scroll
 }
-function resize(){s=Math.min(innerWidth/1440,innerHeight/900);main.style.transform='translate('+(innerWidth-1440*s)/2+'px,'+(innerHeight-900*s)/2+'px) scale('+s+')'}
+function resize(){const {clientWidth:w,clientHeight:h}=document.documentElement;s=Math.min(w/1440,h/900);main.style.transform='translate('+(w-1440*s)/2+'px,'+(h-900*s)/2+'px) scale('+s+')'}
 onresize=resize
 function camera(){x=Math.min(590,Math.max(830-3800*z,x));y=Math.min(380,Math.max(520-3260*z,y));board.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';$('scaleBtn').textContent=Math.round(z*100)+' %'}
 function home(){if(z<.26){z=1;x=y=0}else{z=.22;x=315;y=85}camera()}

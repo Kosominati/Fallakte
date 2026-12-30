@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Fallakte • Die letzte Sendung</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,minimum-scale=1"><title>Fallakte • Die letzte Sendung</title>
 <style>
 @font-face{font-family:hand;src:url(hand.ttf)}
 *{box-sizing:border-box}body{margin:0;background:#090705;overflow:hidden;touch-action:none;user-select:none}
@@ -220,6 +220,7 @@ section.doc.chat{width:min(480px,95vw)}
 @media(max-width:620px){#lineup{grid-template-columns:repeat(2,minmax(0,1fr))}#lineup button{padding:7px;font-size:14px}}
 @media(max-height:520px){#bar button{padding:10px;font-size:18px}}
 </style>
+<link rel=stylesheet href=fallakte.css>
 <main><div id=board><svg id=threads></svg><div id=pointers></div></div>
 <header><strong>FALLAKTE</strong><button onclick="brief()">01　Die letzte Sendung</button><span id=clock style="margin:auto;font:19px monospace"></span><div id=members></div><button onclick="room()">⚙ Raum</button></header>
 <footer><nav><button onclick="zoom(.8)">−</button><button id=scaleBtn onclick="home()">100 %</button><button onclick="zoom(1.25)">＋</button></nav><nav id=bar></nav><button class=gold onclick="vote()">Fall abschließen　 →</button></footer></main>
