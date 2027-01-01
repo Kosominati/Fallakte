@@ -110,8 +110,6 @@ section.mobile .voice button:focus-visible {outline-offset:-3px}
 [data-view=guide] dt {font-weight:bold;color:var(--ivory)}
 [data-view=guide] dd {margin:2px 0 14px;color:#d4dcd8}
 #fileList {margin-top:16px}
-.backup {display:flex;align-items:center;gap:10px;font:14px/1.4 Arial,sans-serif;margin:16px 0;color:var(--ivory);cursor:pointer}
-.backup input {flex:none;width:20px;height:20px;accent-color:var(--amber)}
 #team {margin:14px 0;border-block:1px solid #ffffff30}
 #team summary {cursor:pointer;padding:13px 0;color:var(--amber)}
 .teammate {display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:10px}

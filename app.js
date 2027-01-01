@@ -56,7 +56,7 @@ function rustle(){if(!effectsVolume)return;paper.currentTime=0;paper.play().catc
 document.addEventListener('pointerdown',()=>{if(started&&S?.stage==='play'&&rain.paused)ambience()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rain.pause();else if(started&&S?.stage==='play')ambience()})
 function start(){
-show('start','<div class="cover"><div class="brand"><svg aria-hidden="true" viewBox="0 0 52 36" width="52" height="36" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 16v4m5-9v14m5-20v26m5-22v18m5-24v30m5-19v8m5-12v16m5-21v26m5-20v14m5-9v4"/></svg>Fallakte <span>01</span></div><h1>Die letzte <br>Sendung</h1><p>Ein Journalist ist tot. Seine Stimme ist noch zu hören.</p><div class="entry"><input id=who aria-label="Dein Name" maxlength=16 placeholder="Dein Name" value="'+esc(localStorage.getItem('faName')||'')+'">'+btn(invited?'Beitreten':'Neuen Raum erstellen','connect()','gold')+(invited?'':btn('Allein testen','init(false)')+(localStorage.getItem('faSave')?btn('Spielstand laden','connect(true)')+btn('Lokal fortsetzen','init(true)'):''))+'</div>'+(!invited||inviteSecret?'<label class="backup"><input type=checkbox id=backup> Verschlüsselte WLAN-Ersatzverbindung über EMQX / HiveMQ erlauben</label>':'')+'<div id=status></div><div class=details>2–10 Personen · Hörspiel mit Mitschriften<br>Am besten im Querformat</div></div>')
+show('start','<div class="cover"><div class="brand"><svg aria-hidden="true" viewBox="0 0 52 36" width="52" height="36" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 16v4m5-9v14m5-20v26m5-22v18m5-24v30m5-19v8m5-12v16m5-21v26m5-20v14m5-9v4"/></svg>Fallakte <span>01</span></div><h1>Die letzte <br>Sendung</h1><p>Ein Journalist ist tot. Seine Stimme ist noch zu hören.</p><div class="entry"><input id=who aria-label="Dein Name" maxlength=16 placeholder="Dein Name" value="'+esc(localStorage.getItem('faName')||'')+'">'+btn(invited?'Beitreten':'Neuen Raum erstellen','connect()','gold')+(invited?'':btn('Allein testen','init(false)')+(localStorage.getItem('faSave')?btn('Spielstand laden','connect(true)')+btn('Lokal fortsetzen','init(true)'):''))+'</div>'+'<div id=status></div><div class=details>2–10 Personen · Hörspiel mit Mitschriften<br>Am besten im Querformat</div></div>')
 }
 function nameInput(){localName=$('who')?.value.trim()||'Gast';localStorage.setItem('faName',localName)}
 let connecting=false,finished=false
@@ -82,7 +82,7 @@ function connect(resume=false){
  status('Verbinde …')
  const id='f'+crypto.randomUUID(),room=invited||id
  const secret=invited?inviteSecret:crypto.randomUUID()
- const backup=!!secret&&$('backup').checked
+ const backup=Boolean(secret)
  const p=peer=new Peer(id,{...peerConfig,debug:0})
  let directLink,alt,closed=false,retries=0
  const active=()=>!closed&&peer===p
