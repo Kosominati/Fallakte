@@ -221,8 +221,9 @@ section.doc.chat{width:min(480px,95vw)}
 @media(max-height:520px){#bar button{padding:10px;font-size:18px}}
 </style>
 <link rel=stylesheet href=fallakte.css>
+<link rel=stylesheet href=touch.css>
 <main><div id=board><svg id=threads></svg><div id=pointers></div></div>
-<header><strong>FALLAKTE</strong><button onclick="brief()">01　Die letzte Sendung</button><span id=clock style="margin:auto;font:19px monospace"></span><div id=members></div><button onclick="room()">⚙ Raum</button></header>
-<footer><nav><button onclick="zoom(.8)">−</button><button id=scaleBtn onclick="home()">100 %</button><button onclick="zoom(1.25)">＋</button></nav><nav id=bar></nav><button class=gold onclick="vote()">Fall abschließen　 →</button></footer></main>
+<header><strong>FALLAKTE</strong><span id=clock style="margin:auto;font:19px monospace"></span><div id=members></div><button onclick="room()">⚙ Raum</button></header>
+<footer><nav><button onclick="zoom(.8)">−</button><button id=scaleBtn onclick="home()">100 %</button><button onclick="zoom(1.25)">＋</button></nav><nav id=bar></nav><button class=gold onclick="vote()">Fall abschließen<span class="finishArrow">　 →</span></button></footer></main>
 <div id=veil><section id=panel></section></div><div id=toast></div>
-<script src=peerjs.min.js></script><script src=audio/list.js></script><script src=case.js></script><script src=app.js></script>
+<script src=peerjs.min.js></script><script src=audio/list.js></script><script src=case.js></script><script src=relay.js></script><script src=app.js></script><script src=touch.js></script>
